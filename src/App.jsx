@@ -15,7 +15,7 @@ export default function App() {
             <a href="#contact" className="hover:text-indigo-600">Contact</a>
           </nav>
           
-          {/* --- DOWNLOAD RESUME BUTTON (Now Working) --- */}
+          {/* --- DOWNLOAD RESUME BUTTON --- */}
           <a 
             href="/resume.pdf" 
             download="Bharath_Ram_Resume.pdf"
@@ -44,7 +44,7 @@ export default function App() {
         </div>
       </div>
 
-      {/* --- REQUIREMENT: About Section --- */}
+      {/* --- About Section --- */}
       <section id="about" className="py-16 px-6">
         <div className="max-w-4xl mx-auto">
           <div className="border-l-4 border-indigo-500 pl-6">
@@ -58,12 +58,11 @@ export default function App() {
         </div>
       </section>
 
-      {/* --- REQUIREMENT: Skills Section --- */}
+      {/* --- Skills Section --- */}
       <section id="skills" className="bg-white py-16 px-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-bold mb-8 text-center text-gray-900">My Skills</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {/* Skill Cards */}
             {["React JS", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Git & GitHub", "Responsive Design", "VS Code"].map((skill) => (
               <div key={skill} className="bg-gray-50 p-6 rounded-xl text-center shadow-sm hover:shadow-md hover:bg-indigo-50 transition border border-gray-100">
                 <span className="font-bold text-gray-700">{skill}</span>
@@ -73,17 +72,16 @@ export default function App() {
         </div>
       </section>
 
-      {/* --- REQUIREMENT: Projects Section --- */}
+      {/* --- Projects Section --- */}
       <section id="projects" className="py-16 px-6 bg-gray-50">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-bold mb-10 text-gray-900">Featured Projects</h2>
           
           <div className="grid md:grid-cols-2 gap-8">
             
-            {/* Project 1: The Dashboard (Task 1) */}
+            {/* Project 1: The Dashboard */}
             <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 group">
               <div className="h-48 bg-indigo-900 flex items-center justify-center group-hover:bg-indigo-800 transition">
-                 {/* This represents the image of your dashboard */}
                  <span className="text-white text-4xl font-bold opacity-50">Dashboard UI</span>
               </div>
               <div className="p-8">
@@ -95,8 +93,7 @@ export default function App() {
                   <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold">React</span>
                   <span className="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-bold">Tailwind</span>
                 </div>
-                {/* Link to your GitHub Repository */}
-                <a href="https://github.com/bharath-pr-prog/react-dashboard-task" target="_blank" className="inline-block w-full text-center bg-gray-900 text-white py-3 rounded-lg font-bold hover:bg-indigo-600 transition">
+                <a href="https://github.com/bharath-pr-prog/react-dashboard-task" target="_blank" rel="noreferrer" className="inline-block w-full text-center bg-gray-900 text-white py-3 rounded-lg font-bold hover:bg-indigo-600 transition">
                   View Source Code
                 </a>
               </div>
@@ -126,7 +123,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* --- REQUIREMENT: Contact Form --- */}
+      {/* --- Contact Form --- */}
       <section id="contact" className="bg-white py-20 px-6">
         <div className="max-w-2xl mx-auto text-center">
           <h2 className="text-3xl font-bold mb-4 text-gray-900">Get In Touch</h2>
@@ -137,14 +134,23 @@ export default function App() {
               <label className="block text-sm font-semibold text-gray-700 mb-2">Your Name</label>
               <input type="text" className="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition" placeholder="John Doe" />
             </div>
+            
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
               <input type="email" className="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition" placeholder="john@example.com" />
             </div>
+
+            {/* FIXED: Added missing div wrapper here */}
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">Message</label>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">Phone Number</label>
+              <input type="tel" className="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition" placeholder="+91 98765 43210" />
+            </div>
+
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">Post Message</label>
               <textarea className="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition h-40" placeholder="Write your message here..."></textarea>
             </div>
+            
             <button type="button" className="w-full bg-indigo-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-indigo-700 transition shadow-lg transform hover:-translate-y-1">
               Send Message
             </button>
